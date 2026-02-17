@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>CS50C Week 6 Instructor Example 3</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+    <!-- 1. to use jQuery UI, first we must load the main jQuery library -->
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    <!-- 2. now we can load the jQuery UI javascript file -->
+    <script src="https://code.jquery.com/ui/1.14.2/jquery-ui.min.js" integrity="sha256-mblSWfbYzaq/f+4akyMhE6XELCou4jbkgPv+JQPER2M=" crossorigin="anonymous"></script>
+    <!-- 3. we must load at least one jquery ui theme css file -->
+    <link href="https://code.jquery.com/ui/1.14.2/themes/base/jquery-ui.css" rel="stylesheet">
+    <style>
+      span {
+        display:inline-block;
+        padding:20px;
+        margin:10px;
+        background-color:blue;
+        color:#fff;
+      }
+      #question {
+        width:70%;
+        padding:40px 20px;
+        background-color:orange;
+        color:#fff;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Week 6 Example 3: Quiz Using jQuery UI and drag/drop</h1>
+
+    <h4 id="counter"></h4>
+    
+    <h3 id="question"></h3>
+    
+    <div id="answers"></div>
+    
+    <div id="wrong"></div>
+    
+    <div id="right"></div>
+    
+    <p>Drag the correct answer onto the question.</p>
+    <script src="example3.js"></script>
+  </body>
+</html>

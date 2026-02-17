@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>CS50C Week 6 Example 1</title>
+    <!-- 1. to use jQuery UI, first we must load the main jQuery library -->
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    <!-- 2. now we can load the jQuery UI javascript file -->
+    <script src="https://code.jquery.com/ui/1.14.2/jquery-ui.min.js" integrity="sha256-mblSWfbYzaq/f+4akyMhE6XELCou4jbkgPv+JQPER2M=" crossorigin="anonymous"></script>
+    <!-- 3. we must load at least one jquery ui theme css file -->
+    <link href="https://code.jquery.com/ui/1.14.2/themes/base/jquery-ui.css" rel="stylesheet">
+  </head>
+  <body>
+    <h1>CS50C Week 6 Example 1: jQuery UI Accordion</h1>
+    <article id="myaccordion1">
+      <!-- jquery ui accordion method expects to find html markup in sequence of heading and div pairs -->
+      <h2>Panel 1 Title</h2>
+      <div>Panel 1 contents live inside here.</div>
+      <!-- panel 2 -->
+      <h2>Panel 2 Title</h2>
+      <div>Panel 2 stuff is here and only show when panel 2 is activated by user clicking on heading</div>
+    </article>
+    <!-- load our custom script -->
+    <script src="example1.js"></script>
+  </body>
+</html>

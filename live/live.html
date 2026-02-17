@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>CS50C Week 6 Live Example</title>
+  <!-- step 1. load jquery js file -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+  <!-- step 2. load jquery ui js file -->
+  <script src="https://code.jquery.com/ui/1.14.2/jquery-ui.min.js" integrity="sha256-mblSWfbYzaq/f+4akyMhE6XELCou4jbkgPv+JQPER2M=" crossorigin="anonymous"></script>
+  <!-- step 3. load jquery ui css file -->
+  <link href="https://code.jquery.com/ui/1.14.2/themes/base/jquery-ui.css" rel="stylesheet">
+  <!-- step 4: load bootstrap css (optional only do this if you want bootstrap also) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+  <main class="container">
+    <div class="row">
+      <div class="col-12">
+        <h2>jQuery UI Progressbar Widget</h2>
+        <div id="p1"></div>
+      </div>
+      <div class="col-12">
+        <h2> jQuery UI Tabs Widget</h2>
+        <div id="t1">
+          <ul>
+            <li><a href="#t1p1">Step 1: Load jQuery JS</a></li>
+            <li><a href="#t1p2">Step 2: Load jQuery UI JS</a></li>
+            <li><a href="#t1p3">Step 3: Load jQuery UI CSS</a></li>
+            <li><a href="#t1p4">Step 4: Load Custom JavaScript Code</a></li>
+          </ul>
+          <div id="t1p1">
+            <p>Proin elit arcu, rutrum commodo, vehicula tempus, commodo a, risus. Curabitur nec arcu. Donec sollicitudin mi sit amet mauris. Nam elementum quam ullamcorper ante. Etiam aliquet massa et lorem. Mauris dapibus lacus auctor risus. Aenean tempor ullamcorper leo. Vivamus sed magna quis ligula eleifend adipiscing. Duis orci. Aliquam sodales tortor vitae ipsum. Aliquam nulla. Duis aliquam molestie erat. Ut et mauris vel pede varius sollicitudin. Sed ut dolor nec orci tincidunt interdum. Phasellus ipsum. Nunc tristique tempus lectus.</p>
+          </div>
+          <div id="t1p2">
+            <p>Morbi tincidunt, dui sit amet facilisis feugiat, odio metus gravida ante, ut pharetra massa metus id nunc. Duis scelerisque molestie turpis. Sed fringilla, massa eget luctus malesuada, metus eros molestie lectus, ut tempus eros massa ut dolor. Aenean aliquet fringilla sem. Suspendisse sed ligula in ligula suscipit aliquam. Praesent in eros vestibulum mi adipiscing adipiscing. Morbi facilisis. Curabitur ornare consequat nunc. Aenean vel metus. Ut posuere viverra nulla. Aliquam erat volutpat. Pellentesque convallis. Maecenas feugiat, tellus pellentesque pretium posuere, felis lorem euismod felis, eu ornare leo nisi vel felis. Mauris consectetur tortor et purus.</p>
+          </div>
+          <div id="t1p3">
+            <p>Mauris eleifend est et turpis. Duis id erat. Suspendisse potenti. Aliquam vulputate, pede vel vehicula accumsan, mi neque rutrum erat, eu congue orci lorem eget lorem. Vestibulum non ante. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Fusce sodales. Quisque eu urna vel enim commodo pellentesque. Praesent eu risus hendrerit ligula tempus pretium. Curabitur lorem enim, pretium nec, feugiat nec, luctus a, lacus.</p>
+          </div>
+          <div id="t1p4">
+            <p>Mauris eleifend est et turpis. Duis id erat. Suspendisse potenti. Aliquam vulputate, pede vel vehicula accumsan, mi neque rutrum erat, eu congue orci lorem eget lorem. Vestibulum non ante. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Fusce sodales. Quisque eu urna vel enim commodo pellentesque. Praesent eu risus hendrerit ligula tempus pretium. Curabitur lorem enim, pretium nec, feugiat nec, luctus a, lacus.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12">
+        <h2>jQuery Drag and Drop</h2>
+        <div id="drag1" class="ui-widget-content w-25 p-3">
+          <p>Drag #1</p>
+        </div>
+        <div id="drag2" class="ui-widget-content w-25 p-3">
+          <p>Drag #2</p>
+        </div>
+        <div id="drop1" class="ui-widget-header w-50 bg-success bg-gradient mb-5" style="height: 100px;">
+          <p>Drop here</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- step 5: load bootstrap js (optional) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <!-- custom javascript last -->
+  <script>
+    // enable jquery ui draggable
+    $('#drag1,#drag2').draggable();
+
+    // enable jquery ui droppable
+    $('#drop1').droppable(
+      {
+        // for drop set the code you want to run when a draggable is dropped
+        drop: function(myevent, myui) {
+          
+          $( this ).css(
+            {
+              backgroundColor: 'red',
+              border: '5px dotted orange'
+            }
+          );
+          // in order to remove the bootstrap class that has !important in its background-color property
+          $( this ).removeClass('bg-success');
+          // the thing that was dropped is in myui.draggable[0]
+          console.log(myui.draggable[0].id);
+          if (myui.draggable[0].id === 'drag1') {
+            window.alert('Dropped Drag 1');
+          }
+          if (myui.draggable[0].id === 'drag2') {
+            window.alert('Dropped Drag 2');
+          }
+        }
+      }
+    );
+    
+    // enable jquery ui tabs widget
+    $('#t1').tabs();
+    
+    // enable jquery ui progressbar widget
+    $('#p1').progressbar(
+      {
+        value: 2.5,
+        max: 10
+      }
+    );
+    // javascript has a built-in function that let's us run on a recurring interval or just once after timer
+    setTimeout(
+      // 1st arg = block of code
+      function() {
+        $('#p1').progressbar("value", 5);
+      }
+      ,
+      // 2nd arg = milliseconds to wiat before running the block of code from 1st arg
+      1000
+    );
+    // besides setTimeout() there is setInterval()
+  </script>
+</body>
+
+</html>
